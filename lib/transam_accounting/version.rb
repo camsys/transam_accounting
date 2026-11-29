@@ -1,3 +1,3 @@
 module TransamAccounting
-  VERSION = "2.74.0-rc"
+  VERSION = "2.74.0"
 end
