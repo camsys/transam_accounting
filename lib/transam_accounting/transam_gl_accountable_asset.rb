@@ -35,8 +35,6 @@ module TransamGlAccountableAsset
     # Override core asset model so that expenditures don't affect parent-child relationships and rollups
     has_many    :dependents, -> { where.not(:asset_type_id => AssetType.find_by(class_name: 'Expenditure').try(:id)) },  :class_name => 'Asset', :foreign_key => :parent_id, :dependent => :nullify
 
-    has_and_belongs_to_many    :expenditures, :foreign_key => :asset_id
-
     has_many :general_ledger_account_entries, :foreign_key => :asset_id
 
     # ----------------------------------------------------

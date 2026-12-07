@@ -13,10 +13,6 @@ RSpec.describe Grant, :skip, :type => :model do
     expect(Grant.new).to have_many(:general_ledger_accounts)
   end
 
-  it 'has many expenditures' do
-    expect(Grant.new).to have_many(:expenditures)
-  end
-
   let(:test_grant) { create(:grant) }
 
   describe 'associations' do

@@ -23,8 +23,6 @@ module TransamAccountingVendor
     # Associations
     # ----------------------------------------------------
 
-    has_many  :expenditures
-
     # ----------------------------------------------------
     # Validations
     # ----------------------------------------------------
@@ -46,14 +44,6 @@ module TransamAccountingVendor
   # Instance Methods
   #
   #------------------------------------------------------------------------------
-
-  # return expenditures in the current fiscal year
-  def expenditures_ytd
-    # get end of last fiscal year
-    last_fy_end = fiscal_year_end_date(Date.today - 1.year)
-
-    expenditures.where("purchase_date > ?", last_fy_end)
-  end
 
   protected
 

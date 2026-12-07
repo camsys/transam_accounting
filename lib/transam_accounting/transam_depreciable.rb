@@ -92,7 +92,7 @@ module TransamDepreciable
   end
 
   def adjusted_cost_basis
-    original_cost_basis + expenditures.sum(:amount) + rehabilitation_updates.sum(:total_cost)
+    original_cost_basis + rehabilitation_updates.sum(:total_cost)
   end
 
   def original_depreciation_useful_life_months
@@ -100,7 +100,7 @@ module TransamDepreciable
   end
 
   def adjusted_depreciation_useful_life_months
-    original_depreciation_useful_life_months + expenditures.sum(:extended_useful_life_months) + rehabilitation_updates.sum(:extended_useful_life_months)
+    original_depreciation_useful_life_months + rehabilitation_updates.sum(:extended_useful_life_months)
   end
 
   # Render the asset as a JSON object -- overrides the default json encoding
@@ -148,9 +148,6 @@ module TransamDepreciable
           table[-1][:general_ledger_account] = gl_mapping.depr_expense_account
         elsif depr_entry.description.include? 'Disposal'
           table[-1][:general_ledger_account] = gl_mapping.gain_loss_account
-        elsif depr_entry.description.include? 'CapEx'
-          description = depr_entry.description[7..-1]
-          table[-1][:general_ledger_account] = asset.expenditures.find_by(expense_date: depr_entry.event_date, description: description).try(:general_ledger_account)
         elsif depr_entry.description.include? 'Rehab'
           description = depr_entry.description[7..-1]
           table[-1][:general_ledger_account] = asset.rehabilitation_updates.find_by(event_date: depr_entry.event_date, comments: description).try(:general_ledger_account)
