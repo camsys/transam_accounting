@@ -37,6 +37,7 @@ RSpec.describe DepreciationCalculator, :type => :calculator do
     end
 
     it 'is the purchase cost for a percent residual value of 0' do
+      skip('Legacy Asset example: mirrored by transam_asset_depreciation_calculator_spec.rb (TTPLAT-3090). The :buslike_asset factory got its salvage_value default from the set_depreciation_defaults callback of the deprecated depreciation mixin, which TTPLAT-3070 removes.')
       expect(test_calculator.total_depreciation(@test_asset)).to eq(@test_asset.purchase_cost)
     end
 
