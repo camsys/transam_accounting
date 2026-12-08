@@ -10,16 +10,13 @@ RSpec.describe DepreciationCalculator, :type => :calculator do
     end
   end
 
-  class Vehicle < Asset; end
-
   before(:all) do
     @organization = create(:organization)
     @asset_subtype = AssetSubtype.first
-    @policy = create(:policy, :organization => @organization)
   end
 
   before(:each) do
-    @test_asset = create(:buslike_asset, :organization => @organization, :asset_type => @asset_subtype.asset_type, :asset_subtype => @asset_subtype)
+    @test_asset = create(:transam_asset, :organization => @organization, :asset_subtype => @asset_subtype)
   end
 
 
