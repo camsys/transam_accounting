@@ -1,7 +1,7 @@
 FactoryGirl.define do
 
   # Survivor-hierarchy asset (TransamAsset). Replaces the legacy :buslike_asset for
-  # new specs; :buslike_asset (legacy Asset) is left alone until TTPLAT-3070.
+  # new specs; :buslike_asset (legacy Asset) is left alone until the legacy Asset class is deleted.
   factory :transam_asset do
     sequence(:asset_tag) { |n| "TA_TAG#{n}" }
     association :organization, :factory => :organization

@@ -11,11 +11,9 @@ RSpec.describe DecliningBalanceDepreciationCalculator, :type => :calculator do
     end
   end
 
-  class Vehicle < Asset; end
-
   before(:each) do
     @organization = create(:organization)
-    @test_asset = create(:buslike_asset, :organization => @organization)
+    @test_asset = create(:transam_asset, :organization => @organization)
     @policy = create(:policy, :organization => @organization)
     create(:policy_asset_type_rule, :policy => @policy, :asset_type => @test_asset.asset_type)
     create(:policy_asset_subtype_rule, :policy => @policy, :asset_subtype => @test_asset.asset_subtype)

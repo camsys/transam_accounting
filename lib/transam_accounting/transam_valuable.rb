@@ -57,8 +57,6 @@ module TransamValuable
 
     has_many   :book_value_updates, -> {where :asset_event_type_id => BookValueUpdateEvent.asset_event_type.id }, :class_name => "BookValueUpdateEvent",  :as => Rails.application.config.asset_base_class_name.underscore.to_sym
 
-    has_and_belongs_to_many    :expenditures, :join_table => :assets_expenditures, :foreign_key => :transam_asset_id
-
     has_many :general_ledger_account_entries, :foreign_key => :transam_asset_id
 
     #----------------------------------------------------
@@ -110,7 +108,7 @@ module TransamValuable
   end
 
   def adjusted_cost_basis
-    original_cost_basis + expenditures.sum(:amount) + rehabilitation_updates.sum(:total_cost)
+    original_cost_basis + rehabilitation_updates.sum(:total_cost)
   end
 
   def original_depreciation_useful_life_months
@@ -118,7 +116,7 @@ module TransamValuable
   end
 
   def adjusted_depreciation_useful_life_months
-    original_depreciation_useful_life_months + expenditures.sum(:extended_useful_life_months) + rehabilitation_updates.sum(:extended_useful_life_months)
+    original_depreciation_useful_life_months + rehabilitation_updates.sum(:extended_useful_life_months)
   end
 
   # Render the asset as a JSON object -- overrides the default json encoding
@@ -163,9 +161,6 @@ module TransamValuable
           table[-1][:general_ledger_account] = gl_mapping.depr_expense_account
         elsif depr_entry.description.include? 'Disposal'
           table[-1][:general_ledger_account] = gl_mapping.gain_loss_account
-        elsif depr_entry.description.include? 'CapEx'
-          description = depr_entry.description[7..-1]
-          table[-1][:general_ledger_account] = self.expenditures.find_by(expense_date: depr_entry.event_date, description: description).try(:general_ledger_account)
         elsif depr_entry.description.include? 'Rehab'
           description = depr_entry.description[7..-1]
           table[-1][:general_ledger_account] = self.rehabilitation_updates.find_by(event_date: depr_entry.event_date, comments: description).try(:general_ledger_account)

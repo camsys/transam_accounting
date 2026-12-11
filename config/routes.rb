@@ -41,12 +41,5 @@ Rails.application.routes.draw do
       get 'edit_depreciation'
       post 'update_depreciation'
     end
-
-    resources :expenditures
-  end
-
-  resources :expenditures, :only => [] do
-    resources :comments
-    resources :documents
   end
 end

@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 # Survivor-hierarchy mirrors (TTPLAT-3090) of the depreciation examples in
-# spec/models/asset_spec.rb, which exercise legacy Asset + TransamDepreciable.
+# spec/models/asset_spec.rb, which exercised legacy Asset and the deprecated
+# depreciation mixin and was deleted by TTPLAT-3070.
 # The survivor counterpart is TransamValuable on TransamAsset (wired into the dummy
 # by spec/dummy/config/initializers/system_config_extensions.rb).
 RSpec.describe TransamAsset, :type => :model do

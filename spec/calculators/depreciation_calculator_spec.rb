@@ -10,16 +10,13 @@ RSpec.describe DepreciationCalculator, :type => :calculator do
     end
   end
 
-  class Vehicle < Asset; end
-
   before(:all) do
     @organization = create(:organization)
     @asset_subtype = AssetSubtype.first
-    @policy = create(:policy, :organization => @organization)
   end
 
   before(:each) do
-    @test_asset = create(:buslike_asset, :organization => @organization, :asset_type => @asset_subtype.asset_type, :asset_subtype => @asset_subtype)
+    @test_asset = create(:transam_asset, :organization => @organization, :asset_subtype => @asset_subtype)
   end
 
 
@@ -37,6 +34,7 @@ RSpec.describe DepreciationCalculator, :type => :calculator do
     end
 
     it 'is the purchase cost for a percent residual value of 0' do
+      skip('Legacy Asset example: mirrored by transam_asset_depreciation_calculator_spec.rb (TTPLAT-3090). The :buslike_asset factory got its salvage_value default from the set_depreciation_defaults callback of the deprecated depreciation mixin, which TTPLAT-3070 removes.')
       expect(test_calculator.total_depreciation(@test_asset)).to eq(@test_asset.purchase_cost)
     end
 

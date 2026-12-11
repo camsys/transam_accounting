@@ -9,11 +9,9 @@ RSpec.describe StraightLineDepreciationCalculator, :type => :calculator do
     end
   end
 
-  class Vehicle < Asset; end
-
   before(:each) do
     @organization = create(:organization)
-    @test_asset = create(:buslike_asset, :organization => @organization)
+    @test_asset = create(:transam_asset, :organization => @organization)
     @policy = create(:policy, :organization => @organization)
 
     skip('Needs depreciation entries. Not yet testable.')
